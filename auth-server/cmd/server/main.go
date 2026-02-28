@@ -37,6 +37,7 @@ func main() {
 	handler := auth.NewHandler(service)
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("/health", handler.HealthCheck)
 	mux.HandleFunc("/login", handler.Login)
 
 	server := &http.Server{
