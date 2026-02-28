@@ -14,10 +14,7 @@ FROM alpine:latest
 WORKDIR /app
 
 COPY --from=builder /app/auth-server .
-COPY .env .
 COPY certs ./certs
 COPY keys ./keys
-
-EXPOSE 8443
 
 CMD ["./auth-server"]

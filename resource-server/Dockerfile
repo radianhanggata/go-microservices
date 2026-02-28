@@ -14,10 +14,7 @@ FROM alpine:latest
 WORKDIR /app
 
 COPY --from=builder /app/resource-server .
-COPY .env .
 COPY certs ./certs
 COPY keys ./keys
-
-EXPOSE 9443
 
 CMD ["./resource-server"]

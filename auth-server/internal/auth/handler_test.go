@@ -26,7 +26,7 @@ func TestHandler_Login(t *testing.T) {
 	}
 
 	body, _ := json.Marshal(loginRequest)
-	req := httptest.NewRequest(http.MethodPost, "/login", bytes.NewReader(body))
+	req := httptest.NewRequest(http.MethodPost, "/auth/login", bytes.NewReader(body))
 	w := httptest.NewRecorder()
 
 	handler.Login(w, req)

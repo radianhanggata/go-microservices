@@ -37,8 +37,8 @@ func main() {
 	handler := auth.NewHandler(service)
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/health", handler.HealthCheck)
-	mux.HandleFunc("/login", handler.Login)
+	mux.HandleFunc("/auth/health", handler.HealthCheck)
+	mux.HandleFunc("/auth/login", handler.Login)
 
 	server := &http.Server{
 		Addr:    ":" + cfg.AppPort,
@@ -50,8 +50,8 @@ func main() {
 
 	go func() {
 		log.Println("Server running on port " + cfg.AppPort)
-		if err := server.ListenAndServeTLS(cfg.TLSCertFile, cfg.TLSKeyFile); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("ListenAndServeTLS error: %v", err)
+		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Fatalf("ListenAndServe error: %v", err)
 		}
 	}()
 

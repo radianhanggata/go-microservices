@@ -40,6 +40,10 @@ docker run --rm --network go-microservices_default -v ${PWD}/.migrations:/migrat
 docker compose up -d --build
 ```
 
+```bash
+docker compose up -d --build --scale auth=3 --scale resource=3
+```
+
 ## Endpoints
 
 ### Auth-Server
